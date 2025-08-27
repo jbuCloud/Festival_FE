@@ -1,0 +1,66 @@
+@import '../_breakpoints.css';
+@import './NeonVariables.css';
+
+.neon-menu{
+  padding: 16px 14px 40px;
+  color: var(--neon-text);
+}
+
+.neon-grid{
+  display:grid;
+  grid-template-columns: 1fr 1fr;  /* 모바일: 2열 고정 → 가로폭 통일 */
+  gap: 12px;
+}
+
+/* 카드: 전체 클릭 가능 + 가로폭/레이아웃 통일 */
+.neon-card{
+  position:relative;
+  display:block;                       /* Link를 박스처럼 */
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,.08);
+  background: rgba(255,255,255,.04);
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.02);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  min-height: 88px;                    /* 세로 최소 높이 통일 */
+  text-decoration: none;               /* 링크 밑줄 제거 */
+  color: inherit;                      /* 링크 색상 상속 */
+}
+
+.neon-card:hover{
+  transform: translateY(-3px);
+  border-color: rgba(0,255,156,.45);
+  box-shadow: 0 0 22px rgba(0,255,156,.22);
+}
+
+.neon-card__icon {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  opacity: 0.85;
+  filter: drop-shadow(0 0 8px rgba(0,255,156,.4));
+}
+
+.neon-card__title{
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.neon-card__desc{
+  font-size: 12px;
+  color: var(--neon-muted);
+  padding-right: 44px; /* 아이콘과 텍스트 겹침 방지 */
+}
+
+@media (min-width: 1024px){
+  .neon-menu{ padding: 24px 56px 72px }
+  .neon-grid{
+    grid-template-columns: repeat(4, minmax(0,1fr)); /* 데스크톱: 4열 → 가로폭 통일 */
+    gap: 18px;
+  }
+  .neon-card{ min-height: 120px; padding: 18px }
+  .neon-card__title{ font-size: 16px }
+  .neon-card__desc{ font-size: 13px }
+}

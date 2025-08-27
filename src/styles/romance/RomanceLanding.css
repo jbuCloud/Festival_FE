@@ -1,0 +1,116 @@
+@keyframes rpDrop {
+  0%   { transform: translate(-50%, -120%) scale(.9) rotate(-2deg); opacity: 0; }
+  60%  { transform: translate(-50%, 10%)   scale(1.02); opacity: 1; }
+  100% { transform: translate(-50%, 0)     scale(1);    opacity: 1; }
+}
+@keyframes rpRise {
+  0%   { transform: translate(-50%, 40%) scale(.95); opacity: 0; filter: blur(4px); }
+  60%  { transform: translate(-50%, -4%) scale(1.02); opacity: 1; filter: blur(0); }
+  100% { transform: translate(-50%, 0)   scale(1);    opacity: 1; }
+}
+@keyframes rpGlowPulse {
+  0%,100% { box-shadow: 0 0 0 rgba(255,120,180,0); }
+  50%     { box-shadow: 0 0 34px rgba(255,120,180,.45); }
+}
+@keyframes glitter {
+  0% { opacity: 0; transform: scale(.6) rotate(0deg); }
+  40% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.1) rotate(180deg); }
+}
+@keyframes auroraWave {
+  0%   { transform: translateX(-10%) translateY(0)   skewX(-8deg); }
+  50%  { transform: translateX(10%)  translateY(-6%) skewX(-8deg); }
+  100% { transform: translateX(-10%) translateY(0)   skewX(-8deg); }
+}
+
+.rp-landing{
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: center/cover no-repeat fixed; /* 이미지는 inline style로 주입 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Pretendard, ui-sans-serif, -apple-system, Segoe UI, Roboto, system-ui, sans-serif;
+  color: #ffeef5;
+}
+
+.rp-vignette{
+  position:absolute; inset:0; z-index: 1;
+  background:
+    radial-gradient(70% 70% at 50% 40%, rgba(0,0,0,0) 0%, rgba(0,0,0,.25) 60%, rgba(0,0,0,.55) 100%);
+  pointer-events:none;
+}
+
+.rp-aurora{
+  position:absolute; inset:-20% -10% auto -10%; height:60%; z-index: 1;
+  background:
+    radial-gradient(50% 60% at 50% 50%, rgba(255,170,210,.18), transparent 60%),
+    radial-gradient(50% 60% at 30% 60%, rgba(150,210,255,.18), transparent 70%),
+    radial-gradient(50% 60% at 70% 40%, rgba(255,230,150,.15), transparent 70%);
+  filter: blur(24px) saturate(120%);
+  animation: auroraWave 12s ease-in-out infinite;
+  pointer-events:none;
+}
+
+.rp-glitters{ position:absolute; inset:0; pointer-events:none; z-index: 2; }
+.rp-glitter{
+  position:absolute; width: 6px; height: 6px; z-index: 2;
+  background: radial-gradient(circle, #fff 0 40%, rgba(255,255,255,0) 60%);
+  filter: drop-shadow(0 0 6px #ffd1e6) drop-shadow(0 0 16px rgba(255,120,180,.65));
+  border-radius: 50%;
+  animation: glitter 2.6s linear infinite;
+}
+
+.rp-logo{
+  position:absolute; top: 10vh; left:50%;
+  transform: translate(-50%, -120%);
+  width: clamp(240px, 36vw, 560px);
+  opacity: 0;
+  filter: drop-shadow(0 10px 26px rgba(255,170,210,.65)) drop-shadow(0 0 10px rgba(255,255,255,.35));
+  z-index: 3;
+}
+.rp-logo.is-in{
+  animation: rpDrop 0.9s cubic-bezier(.22,.9,.26,1) forwards; /* forwards로 고정 */
+}
+
+.rp-couple{
+  position:absolute; bottom: 0; left:50%;
+  transform: translate(-50%, 40%);
+  width: clamp(300px, 48vw, 760px);
+  opacity: 0;
+  filter: drop-shadow(0 0 28px rgba(255,150,190,.45)) drop-shadow(0 18px 42px rgba(0,0,0,.6));
+  z-index: 3;
+}
+.rp-couple.is-in{
+  animation: rpRise 1.1s cubic-bezier(.22,.9,.26,1) forwards; /* forwards로 고정 */
+}
+
+.rp-start{
+  position:absolute; bottom: min(8vh, 72px);
+  left:50%; transform: translateX(-50%);
+  padding: 14px 28px;
+  border-radius: 12px;
+  border: 0;
+  font-weight: 900;
+  letter-spacing: .04em;
+  color: #2b0f16;
+  background: linear-gradient(180deg, #ffd9ec 0%, #ffc2e0 100%);
+  box-shadow:
+    0 0 28px rgba(255,120,180,.45),
+    0 14px 36px rgba(0,0,0,.45),
+    inset 0 0 28px rgba(255,160,200,.75);
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease;
+  animation: rpGlowPulse 1.6s ease-in-out infinite .1s;
+  z-index: 4; /* 버튼이 항상 최상위 */
+}
+.rp-start:hover{
+  transform: translateX(-50%) translateY(-2px) scale(1.03);
+}
+
+/* 안전 여백 */
+@supports (padding: max(0px)) {
+  .rp-start{ bottom: max(6vh, calc(24px + env(safe-area-inset-bottom))); }
+}

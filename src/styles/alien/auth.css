@@ -1,0 +1,152 @@
+@import "./NeonVariables.css";
+
+/* 컨테이너 */
+.auth-container{
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px calc(24px + env(safe-area-inset-bottom));
+  color: var(--neon-text, #e9faff);
+}
+
+/* 카드 */
+.auth-card{
+  width: 100%;
+  max-width: 520px;
+  padding: 22px 18px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(12,14,28,.55);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.03);
+}
+
+/* 제목/보조텍스트 */
+.auth-title{
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: .2px;
+  background: linear-gradient(90deg, #e9faff, #00ff9c, #8a2be2);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: 0 0 10px rgba(0,255,156,.25), 0 0 18px rgba(138,43,226,.25);
+}
+.auth-sub{
+  margin: 0 0 10px;
+  color: var(--neon-muted, #8aa1b2);
+  font-size: 13px;
+}
+
+/* 폼 */
+.auth-form{ margin-top: 8px; display: grid; gap: 10px; }
+
+/* 입력 행 */
+.input-row{
+  position: relative;
+  display: grid;
+}
+.input-row.has-button{
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+.pw-row{
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+
+/* 인풋 */
+.input{
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.06);
+  color: var(--neon-text);
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.input::placeholder{ color: rgba(233,250,255,.6); }
+.input:focus{
+  border-color: rgba(0,255,156,.55);
+  box-shadow: 0 0 18px rgba(0,255,156,.20);
+  background: rgba(255,255,255,.08);
+}
+
+/* 비번 토글 */
+.pw-toggle{
+  appearance: none; border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.06);
+  color: var(--neon-text);
+  padding: 0 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  display: grid; place-items: center;
+}
+
+/* 버튼 */
+.btn{
+  appearance: none;
+  border: 1px solid rgba(255,255,255,.16);
+  background: rgba(255,255,255,.06);
+  color: var(--neon-text);
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform .15s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.btn:hover{
+  transform: translateY(-1px);
+  border-color: rgba(0,255,156,.45);
+  box-shadow: 0 0 18px rgba(0,255,156,.18);
+}
+.btn.primary{
+  border-color: rgba(0,255,156,.65);
+  background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
+  box-shadow: 0 0 20px rgba(0,255,156,.25), inset 0 0 20px rgba(0,255,156,.10);
+}
+
+/* 카카오 버튼 */
+.btn.kakao{
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  background: #FEE500;
+  border-color: #FEE500;
+  color: #000;
+  font-weight: 700;
+}
+.btn.kakao img{
+  width: 20px; height: 20px; display: block;
+}
+
+/* 구분선 */
+.divider{
+  position: relative; text-align: center; color: var(--neon-muted);
+  margin: 6px 0;
+}
+.divider span{
+  position: relative; padding: 0 10px; z-index: 1; background: rgba(12,14,28,.55);
+}
+.divider::before{
+  content:""; position:absolute; left:0; right:0; top:50%;
+  height:1px; background: rgba(255,255,255,.12); transform: translateY(-50%);
+}
+
+/* 이메일 도움말 */
+.email-help{ font-size: 12px; margin-top: -6px; }
+.email-help.ok{ color: #00ff9c; }
+.email-help.warn{ color: #ffcc66; }
+.email-help.err{ color: #ff6b6b; }
+
+/* 하단 헬퍼/링크 */
+.helper{
+  text-align: center; font-size: 13px; color: var(--neon-muted);
+}
+.link{
+  background: none; border: none; color: #18e3cf; font-weight: 700; cursor: pointer; padding: 0;
+}
+
+/* 반응형 */
+@media (min-width: 1024px){
+  .auth-card{ padding: 28px 24px; }
+  .auth-title{ font-size: 26px; }
+}

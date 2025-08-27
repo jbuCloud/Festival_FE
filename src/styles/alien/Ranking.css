@@ -1,0 +1,130 @@
+@import "./NeonVariables.css";
+
+/* 래퍼 */
+.ranking-wrap{
+  padding: 18px 14px 56px;
+  color: var(--neon-text, #e9faff);
+}
+
+/* 헤더 */
+.rank-hero{ margin: 8px 2px 14px; }
+.rank-title{
+  margin: 0;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: .2px;
+}
+.rank-title.neon{
+  background: linear-gradient(90deg, #e9faff, #00ff9c, #8a2be2);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: 0 0 10px rgba(0,255,156,.25), 0 0 18px rgba(138,43,226,.25);
+}
+.rank-sub{ margin: 6px 0 0; color: var(--neon-muted, #8aa1b2); font-size: 13px; }
+
+/* 탭 */
+.rank-tabs{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 8px;
+  margin: 12px 0 14px;
+}
+@media (min-width: 640px){
+  .rank-tabs{
+    grid-template-columns: repeat(7, minmax(0,1fr)); /* 6 + 전체합산 */
+  }
+}
+.rank-tab{
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.04);
+  color: var(--neon-text);
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform .15s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.rank-tab:hover{
+  transform: translateY(-2px);
+  border-color: rgba(0,255,156,.35);
+  box-shadow: 0 0 18px rgba(0,255,156,.18);
+}
+.rank-tab.is-active{
+  background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+  border-color: rgba(0,255,156,.55);
+  box-shadow: 0 0 22px rgba(0,255,156,.25), inset 0 0 22px rgba(0,255,156,.10);
+}
+
+/* 그리드 */
+.rank-grid{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 1024px){
+  .rank-grid{ grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+}
+
+/* 카드 */
+.rank-card{
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(10,12,28,.50);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.03);
+}
+.rank-card__title{
+  margin: 0 0 8px;
+  font-weight: 900;
+  font-size: 16px;
+  letter-spacing: .2px;
+}
+
+/* 리스트 */
+.rank-list{
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+.rank-item{
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.08);
+  background: rgba(255,255,255,.04);
+}
+.rank-no{
+  width: 26px; height: 26px;
+  border-radius: 8px;
+  display: grid; place-items: center;
+  font-weight: 900; font-size: 12px;
+  color: #0a0a14; background: rgba(233,250,255,.85);
+}
+.rank-no.is-top{
+  background: linear-gradient(180deg, #ffeaa7, #ffd166);
+  box-shadow: 0 0 14px rgba(255,209,102,.35);
+}
+.rank-name{ font-weight: 800; }
+.rank-score{
+  font-weight: 900;
+  color: #00ff9c;
+  text-shadow: 0 0 10px rgba(0,255,156,.25);
+}
+
+/* 차트 래퍼 */
+.rank-chart{ margin-top: 12px; }
+
+/* 빈 상태 */
+.rank-empty{
+  padding: 14px 12px;
+  text-align: center;
+  color: var(--neon-muted);
+  border: 1px dashed rgba(255,255,255,.18);
+  border-radius: 12px;
+}

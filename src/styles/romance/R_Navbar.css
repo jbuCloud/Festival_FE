@@ -1,0 +1,53 @@
+:root {
+  --rb-gold: #e9c77b;
+  --rb-rose: #ffb6d6;
+  --rb-text: #fff6f9;
+  --rb-bg: rgba(20, 10, 14, 0.85);
+}
+
+/* 하단 고정 네비 */
+.rnav-bottom {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 0 calc(10px + env(safe-area-inset-bottom));
+  background: var(--rb-bg);
+  backdrop-filter: blur(14px) saturate(130%);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 -4px 18px rgba(0,0,0,0.4);
+}
+
+/* 아이템 */
+.rnavb__item {
+  flex: 1;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--rb-text);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  transition: color .25s ease, transform .2s ease;
+}
+
+.rnavb__item svg {
+  font-size: 18px;
+  color: var(--rb-gold);
+  filter: drop-shadow(0 0 6px rgba(233,199,123,0.6));
+}
+
+.rnavb__item.active {
+  color: var(--rb-rose);
+}
+.rnavb__item.active svg {
+  color: var(--rb-rose);
+  filter: drop-shadow(0 0 8px rgba(255,182,214,0.7));
+}
+
+.rnavb__item:hover {
+  transform: translateY(-2px);
+}

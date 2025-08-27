@@ -1,0 +1,47 @@
+/* ===== 폰트 로드 ===== */
+@font-face {
+  font-family: 'Ramche';
+  src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2307-1@1.1/Ramche.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 전역 변수 + 기본 색상 팔레트 */
+:root{
+  --neon-bg: radial-gradient(1200px 800px at 50% 10%, rgba(132,0,255,0.25), transparent 60%),
+              radial-gradient(800px 600px at 0% 100%, rgba(0,225,255,0.18), transparent 60%),
+              #0a0720;
+  --neon-accent: #00ff9c;
+  --neon-accent-2: #8a2be2;
+  --neon-text: #e9faff;
+  --neon-muted: #8aa1b2;
+  --glass: rgba(255,255,255,0.06);
+  --glass-br: rgba(255,255,255,0.18);
+
+  --font-title: 'Ramche', Pretendard, system-ui, -apple-system, 'Noto Sans KR', sans-serif;
+  --font-body:  Pretendard, system-ui, -apple-system, 'Noto Sans KR', sans-serif;
+}
+
+/* 바디 기본 폰트 설정(필요하면) */
+body {
+  font-family: var(--font-body);
+  color: var(--neon-text);
+  background: #0a0720;
+}
+
+.page-title {
+  text-align: center;      /* 중앙 정렬 */
+  margin-top: 60px;        /* 위 여백 */
+  margin-bottom: 24px;     /* 아래 여백 */
+  font-size: 2rem;         /* 조금 더 크게 */
+  font-weight: bold;
+}
+
+.page-sub{
+  text-align: center;
+}
+
+.small{
+  text-align: center;
+}

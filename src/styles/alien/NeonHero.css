@@ -1,0 +1,158 @@
+@import '../_breakpoints.css';
+@import './NeonVariables.css';
+
+/* -------------------
+   Hero 섹션 기본
+-------------------- */
+.neon-hero{
+  position: relative;
+  min-height: 100dvh;        /* 화면 꽉 채우기 */
+  padding: 24px 20px 32px;
+  box-sizing: border-box;
+  color: var(--neon-text);
+  background: transparent;   /* 배경은 StarsCanvas가 담당 */
+  overflow: hidden;
+  font-family: var(--font-body);
+}
+.neon-hero::before{ content: none; }  /* 중복 배경 제거 */
+/* -------------------
+   Badge
+-------------------- */
+.neon-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--glass-br);
+  border-radius: 999px;
+  backdrop-filter: blur(10px);
+  background: var(--glass);
+  font-size: 12px;
+  letter-spacing: .4px;
+  font-family: var(--font-title);
+  color: #00ff9c;   /* 👽 + 텍스트 색상 */
+}
+
+/* -------------------
+   Title & Subtitle
+-------------------- */
+.neon-hero__title {
+  margin-top: 24px;
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: .6px;
+  font-family: var(--font-title);
+
+  /* 네온 그라디언트 + 글로우 */
+  background: linear-gradient(90deg, #e9faff 0%, #00ff9c 50%, #8a2be2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow:
+    0 0 8px rgba(0,255,156,.25),
+    0 0 18px rgba(138,43,226,.25);
+}
+
+.neon-hero__subtitle {
+  margin-top: 10px;
+  color: var(--neon-muted);
+  font-size: 14px;
+  letter-spacing: .2px;
+}
+
+/* -------------------
+   Actions / Buttons
+-------------------- */
+.neon-hero__actions {
+  margin-top: 18px;
+  display: flex;
+  gap: 12px;
+}
+
+.neon-btn {
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--glass-br);
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+  color: var(--neon-text);
+  font-weight: 700;
+  letter-spacing: .4px;
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease;
+  box-shadow: 0 0 0 0 rgba(0,255,156,0.0);
+  font-family: var(--font-title);
+  position: relative;
+}
+
+.neon-btn--primary {
+  border-color: rgba(0,255,156,.6);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,100% {
+    box-shadow: 0 0 18px rgba(0,255,156,.25),
+                inset 0 0 16px rgba(0,255,156,.12);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(0,255,156,.45),
+                inset 0 0 22px rgba(0,255,156,.22);
+  }
+}
+
+/* -------------------
+   Alien (ailen1.png)
+-------------------- */
+.neon-hero__alien {
+  position: absolute;
+  right: 6%;
+  bottom: -8px;
+  width: 120px;
+  aspect-ratio: 1/1;
+  background-image: url('../../assets/alien1.png'); 
+  background-size: contain;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 12px 22px rgba(0,255,156,.35));
+  animation: floaty 4.2s ease-in-out infinite;
+  opacity: .9;
+}
+
+@keyframes floaty {
+  0%,100% { transform: translateY(0) }
+  50%     { transform: translateY(-10px) }
+}
+
+/* -------------------
+   UFO (빠르게 이동)
+-------------------- */
+.neon-hero__ufo {
+  position: absolute;
+  top: 14%;
+  left: -80px;                /* 화면 밖에서 시작 */
+  width: 72px;
+  height: 36px;
+  background-image: url('../../assets/ufo.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 10px rgba(0,255,156,.55))
+          drop-shadow(0 0 24px rgba(138,43,226,.35));
+  animation: ufo-run 2.6s linear infinite;  /* 🔥 빠르게 */
+  opacity: .95;
+}
+
+@keyframes ufo-run {
+  0%   { left: -100px; transform: translateY(0) rotate(-2deg) }
+  50%  { transform: translateY(-10px) rotate(6deg) }
+  100% { left: calc(100% + 120px); transform: translateY(0) rotate(-2deg) }
+}
+
+/* -------------------
+   Desktop 보정
+-------------------- */
+@media (min-width: 1024px) {
+  .neon-hero { min-height: 78vh; padding: 56px }
+  .neon-hero__title { font-size: 56px }
+  .neon-hero__subtitle { font-size: 18px }
+  .neon-hero__alien { width: 180px; right: 8%; bottom: -12px }
+  .neon-hero__ufo { top: 12%; width: 96px; height: 48px }
+}

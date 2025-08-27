@@ -1,0 +1,204 @@
+/* 컨테이너 */
+.board-wrap{
+  padding: 18px 14px 40px;
+  color: var(--neon-text, #e6f7ff);
+  font-family: Pretendard, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+/* 헤더 */
+.board-hero{
+  text-align: center;
+  margin-bottom: 12px;
+}
+.board-title{
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: .4px;
+  margin: 0 0 6px;
+}
+.board-title.neon{
+  color: #aefcff;
+  text-shadow:
+    0 0 8px rgba(0,255,210,.35),
+    0 0 18px rgba(138,43,226,.25);
+}
+.board-sub{
+  font-size: 13px;
+  color: rgba(230,247,255,.8);
+  margin: 0;
+}
+
+/* 카드 공통 */
+.board-card{
+  /* 기존 속성들 그대로 두고, 아래 2줄 추가/수정 */
+  width: 780px;         /* ✅ 모든 카드 동일 가로폭 */
+  max-width: 100%;      /* ✅ 모바일/작은 화면에선 자동 줄어듦 */
+
+  margin: 12px auto 0;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.08);
+  background: rgba(255,255,255,.04);
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.02);
+}
+
+/* 상단 컨트롤 */
+.board-controls .toolbar{
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.toolbar-tabs{
+  display: flex; gap: 8px; flex-wrap: wrap;
+}
+.toolbar-right{
+  margin-left: auto;
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+}
+.input.search{
+  display:flex; align-items:center; gap:8px;
+  padding: 0 10px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.03);
+}
+.input.search input{
+  border: none; outline: none; background: transparent; color: inherit;
+  width: 200px; font-size: 14px;
+}
+.input.select{
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.03);
+  color: inherit;
+}
+
+/* 버튼 공통 */
+.btn{
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.03);
+  color: inherit;
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.btn:hover{
+  transform: translateY(-1px);
+  border-color: rgba(0,255,180,.45);
+  box-shadow: 0 0 16px rgba(0,255,156,.22);
+}
+.btn.primary{
+  border-color: rgba(0,255,156,.6);
+  box-shadow: 0 0 18px rgba(0,255,156,.25), inset 0 0 14px rgba(0,255,156,.12);
+}
+.btn.tab.is-active,
+.btn.page.is-active{
+  border-color: rgba(0,255,180,.65);
+  box-shadow: 0 0 16px rgba(0,255,156,.35), inset 0 0 14px rgba(0,255,156,.15);
+}
+.btn.like.is-liked{
+  border-color: rgba(255,64,96,.55);
+  box-shadow: 0 0 16px rgba(255,64,96,.28), inset 0 0 14px rgba(255,64,96,.15);
+}
+
+/* 입력/텍스트영역 */
+.input{
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.03);
+  color: inherit;
+}
+.textarea{
+  width: 100%; resize: vertical; min-height: 120px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.03);
+  color: inherit;
+  margin: 8px 0;
+}
+
+/* 글쓰기 카드 */
+.write .section-title{
+  display:flex; align-items:center; gap:8px; margin:0 0 8px;
+}
+.write .write-row{
+  display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:8px;
+}
+.write .check{
+  display:flex; gap:6px; align-items:center;
+}
+
+/* 리스트 */
+.board-list{ display:flex; flex-direction:column; gap:12px; }
+
+/* 포스트 카드 */
+.post .post-head{
+  display:flex; align-items:baseline; justify-content:space-between; gap:10px;
+}
+.post .post-head-left{
+  display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;
+}
+.badge{
+  display:inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.12);
+  font-size: 12px;
+}
+.neon-title{ margin:0; font-weight:700; }
+
+.post .time{
+  opacity:.9; display:flex; align-items:center; gap:6px;
+}
+.post-meta{
+  opacity:.9; margin:6px 0 10px;
+  display:flex; align-items:center; gap:6px;
+}
+.post-body{ white-space: pre-wrap; }
+
+.post-edit-actions{ display:flex; gap:8px; margin-top:8px; }
+
+.post-actions{
+  display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:10px;
+}
+.post-actions-left{ display:flex; gap:8px; flex-wrap:wrap; }
+
+/* 댓글 */
+.comments{ margin-top:12px; }
+.comment-list{
+  list-style:none; padding:0; margin:8px 0; display:flex; flex-direction:column; gap:6px;
+}
+.comment-item{
+  padding:8px 10px;
+  border-radius: 10px;
+  border: 1px dashed rgba(255,255,255,.07);
+  background: rgba(255,255,255,.02);
+  font-size: 14px;
+}
+.comment-form{ display:flex; gap:8px; margin-top:8px; }
+.comment-form .input{ flex:1; }
+
+/* 빈 상태/페이지네이션 */
+.board-card.empty{ text-align:center; opacity:.8; }
+.pager{
+  display:flex; gap:8px; align-items:center; justify-content:center;
+}
+.pager .pager-info{ margin-left:6px; opacity:.8; }
+
+/* 유틸 */
+.small{ font-size: 12px; color: rgba(230,247,255,.85); }
+.ellipsis{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+/* 반응형 */
+@media (max-width: 420px){
+  .input.search input{ width: 140px; }
+}

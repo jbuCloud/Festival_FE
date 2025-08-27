@@ -1,0 +1,132 @@
+@import './NeonVariables.css';
+
+/* 배경 폭죽 레이어 */
+.festival-shell { position: relative; }
+.fx-bg{
+  position: fixed;      /* 화면 전체 고정 */
+  inset: 0;
+  z-index: 0;           /* 가장 뒤 */
+  pointer-events: none; /* 클릭 방해 X */
+}
+.festival-page{ position: relative; z-index: 1; }
+
+/* 나머지는 네가 쓰던 그대로 */
+
+.festival-page {
+  padding-bottom: 24px;
+  color: var(--neon-text, #e6f7ff);
+}
+
+
+/* 헤더 */
+.hero { text-align: center; margin: 18px 0 18px; }
+.page-title { margin-top: 12px; }
+
+/* 카드 그리드 */
+.fest-grid-4{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 0 14px 8px;
+}
+@media (min-width: 900px){
+  .fest-grid-4{ grid-template-columns: repeat(4, minmax(0,1fr)); padding: 0 56px; gap: 16px; }
+}
+
+/* 요약 카드 */
+.fest-card{
+  position: relative;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,.08);
+  background: rgba(255,255,255,.04);
+  backdrop-filter: blur(8px);
+  padding: 14px;
+  text-align: left;
+  color: inherit;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.fest-card:hover{
+  transform: translateY(-3px);
+  border-color: rgba(0,255,156,.35);
+  box-shadow: 0 0 18px rgba(0,255,156,.18);
+}
+.fest-card.is-active{
+  border-color: rgba(0,255,156,.6);
+  box-shadow: 0 0 24px rgba(0,255,156,.25);
+}
+
+.fest-card__head{ display:flex; align-items:center; gap:10px; margin-bottom:6px; }
+.fest-card__head .dot{
+  width:10px; height:10px; border-radius:50%;
+  background: var(--accent, #00ff9c);
+  filter: drop-shadow(0 0 8px rgba(0,255,156,.45));
+}
+.fest-card__head .title{ font-weight:800; letter-spacing:.3px; display:flex; align-items:center; gap:8px; }
+.fest-card__head .title .icon{ opacity:.9; display:inline-flex; }
+.fest-card .desc{ font-size: 12px; color: var(--neon-muted); }
+.fest-card .count{ position:absolute; right:12px; bottom:10px; font-size:12px; opacity:.85; }
+
+/* 상세 영역 */
+.fest-detail{ padding: 8px 14px 0; }
+@media (min-width: 900px){ .fest-detail{ padding: 12px 56px 0; } }
+
+.fest-detail__inner{
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.08);
+  background: rgba(255,255,255,.05);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.02);
+  padding: 12px;
+  color: inherit;
+}
+
+.detail-head{
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 4px 4px 10px;
+}
+.detail-title{ display:flex; gap:8px; align-items:center; }
+.detail-title .icon{ display:inline-flex; }
+
+.detail-list{
+  list-style:none; margin: 0; padding: 0;
+  display:grid; gap: 12px;
+}
+@media (min-width:900px){
+  .detail-list{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+
+/* 공통 카드 스타일 */
+.card{
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.1);
+  background: rgba(0,0,0,.25);
+  padding: 14px;
+  color: inherit;
+}
+.desc-txt{ margin: 8px 0 4px; opacity: .95; }
+
+.space-between{ display:flex; align-items:center; justify-content:space-between; gap: 8px; }
+.badge{
+  padding: 4px 8px; border-radius: 999px; font-size:12px;
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12);
+}
+.pill{
+  padding: 3px 8px; border-radius: 999px; font-size: 11px; border: 1px solid transparent;
+  background: rgba(255,255,255,.06);
+}
+.pill.pink{ border-color: rgba(255,122,223,.45); box-shadow: 0 0 12px rgba(255,122,223,.25); }
+.pill.green{ border-color: rgba(0,255,156,.45); box-shadow: 0 0 12px rgba(0,255,156,.25); }
+
+.meta-row{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top: 6px; }
+.empty{ text-align:center; opacity:.85; padding: 24px 14px; }
+.hint{ opacity:.7; }
+
+/* 버튼 */
+.btn{
+  padding: 8px 12px; border-radius: 12px; border:1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.06); color: var(--neon-text); cursor: pointer;
+}
+.btn:hover{ transform: translateY(-1px); box-shadow: 0 0 16px rgba(0,255,156,.2); }
+
+.section-title{ font-weight: 800; }
+.small{ font-size: 12px; color: var(--neon-muted); }
+.neon-title{ letter-spacing:.4px; }

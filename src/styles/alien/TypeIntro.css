@@ -1,0 +1,50 @@
+@import './NeonVariables.css';
+
+.typeintro{
+  width: min(92vw, 720px);
+  margin: 14vh auto 0;
+  padding: 0 8px;
+  color: var(--neon-text);
+  text-align: center;
+  z-index: 2;
+}
+
+.typeintro__line{
+  font-family: var(--font-title, system-ui);
+  font-weight: 800;
+  letter-spacing: .4px;
+  line-height: 1.32;
+  font-size: 20px;
+  text-shadow:
+    0 0 10px rgba(0,255,156,.25),
+    0 0 24px rgba(138,43,226,.25);
+  margin: 4px 0;
+}
+
+/* 첫 줄 강조 */
+.typeintro__line.is-accent{
+  color: #00ff9c;
+  text-shadow:
+    0 0 12px rgba(0,255,156,.55),
+    0 0 28px rgba(138,43,226,.35);
+}
+
+/* 커서 */
+.typeintro__caret{
+  display: inline-block;
+  width: .6ch;
+  margin-left: .1ch;
+  height: 1em;
+  vertical-align: -0.1em;
+  background: #00ff9c;
+  box-shadow: 0 0 10px rgba(0,255,156,.8), 0 0 22px rgba(138,43,226,.4);
+  animation: caret-blink 1s steps(1) infinite;
+}
+@keyframes caret-blink{
+  50%{ opacity: 0; }
+}
+
+@media (min-width: 1024px){
+  .typeintro__line{ font-size: 28px; }
+  .typeintro{ margin-top: 16vh; }
+}

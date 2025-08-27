@@ -1,0 +1,234 @@
+ .mypage {
+  padding: 20px;
+  color: var(--neon-text, #e0e0e0);
+  font-family: Pretendard, sans-serif;
+}
+
+/* 상단 헤더 */
+.mypage__header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  min-width: 250px;
+}
+
+.avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #222;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  box-shadow: 0 0 8px rgba(0, 255, 180, 0.4);
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nickname {
+  font-size: 18px;
+  font-weight: 700;
+  color: #00ffd5;
+}
+
+.meta {
+  font-size: 13px;
+  color: #aaa;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 상단 요약 카드 */
+.summary-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  flex: 2;
+}
+
+.summary {
+  flex: 1;
+  min-width: 120px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  text-align: center;
+  border: 1px solid rgba(0, 255, 180, 0.2);
+}
+
+.summary__label {
+  font-size: 13px;
+  margin-bottom: 6px;
+  color: #ccc;
+}
+.summary__value {
+  font-size: 20px;
+  font-weight: 700;
+  color: #00ffd5;
+}
+
+/* 메인 그리드 */
+.mypage__grid {
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 900px) {
+  .mypage__grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+/* 공통 패널 */
+.panel {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 16px;
+  min-height: 200px;
+}
+.panel__title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #00ffd5;
+}
+
+/* 테이블 */
+.table {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.thead,
+.trow {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 8px;
+  padding: 6px 0;
+}
+.thead {
+  font-weight: 600;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.trow {
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
+  font-size: 14px;
+}
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.empty {
+  text-align: center;
+  font-size: 14px;
+  color: #aaa;
+  margin: 12px 0;
+}
+
+/* 게임 요약 카드 */
+.games {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 600px) {
+  .games {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.game-card {
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(0, 255, 180, 0.2);
+}
+.game-card__head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.game-name {
+  font-weight: 600;
+}
+.plays {
+  font-size: 13px;
+  color: #aaa;
+}
+.meter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  margin: 3px 0;
+}
+.meter .bar {
+  flex: 1;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.meter .fill {
+  height: 100%;
+  background: #00ffd5;
+}
+.meter .fill.muted {
+  background: #888;
+}
+.meter .label {
+  min-width: 32px;
+  color: #aaa;
+}
+.meter .value {
+  min-width: 32px;
+  text-align: right;
+  font-weight: 600;
+}
+
+/* 세션 리스트 */
+.sessions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.session {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr 1.5fr;
+  gap: 6px;
+  font-size: 13px;
+  padding: 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+}
+.session .badge {
+  background: #00ffd5;
+  color: #000;
+  font-weight: 600;
+  font-size: 12px;
+  border-radius: 4px;
+  padding: 2px 6px;
+  text-align: center;
+}
+.session .score {
+  font-weight: 600;
+  text-align: right;
+}
+.session .when {
+  text-align: right;
+  color: #aaa;
+}

@@ -1,0 +1,72 @@
+:root{
+  --rb-gold:#e9c77b; --rb-rose:#ffc6dd; --rb-text:#fff8fb; --rb-ink:#2b131a;
+  --rb-card: rgba(255,255,255,.06);
+  --rb-border: rgba(255,255,255,.14);
+}
+
+/* 전체 레이아웃 */
+.rg-wrap{ padding: 20px 14px 90px; color: var(--rb-text); font-family: "Cinzel", ui-serif, "Pretendard", system-ui, sans-serif; }
+.rg-hero{ text-align:center; margin: 10px 0 18px; }
+.rg-title{
+  font-weight: 800; letter-spacing:.5px; margin:0 0 6px;
+  background: linear-gradient(90deg,var(--rb-gold),var(--rb-rose));
+  -webkit-background-clip:text; background-clip:text; color: transparent;
+  text-shadow: 0 0 24px rgba(233,199,123,.25);
+}
+.rg-sub{ opacity:.85; font-size: 13px; }
+
+/* 그리드 */
+.rg-grid{
+  list-style:none; padding:0; margin:0;
+  display:grid; gap: 12px;
+  grid-template-columns: 1fr 1fr;
+}
+@media (min-width: 900px){
+  .rg-grid{ grid-template-columns: repeat(3,minmax(0,1fr)); max-width: 980px; margin: 0 auto; gap: 16px; }
+}
+
+/* 카드 */
+.rg-item{ position:relative; }
+.rg-card{
+  position: relative; display: block; height: 180px; border-radius: 16px;
+  padding: 14px; text-decoration:none; color: var(--rb-text);
+  background: var(--rb-card);
+  border: 1px solid var(--rb-border);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.rg-card:hover{
+  transform: translateY(-4px);
+  border-color: rgba(233,199,123,.55);
+  box-shadow:
+    0 18px 34px rgba(0,0,0,.35),
+    inset 0 0 24px rgba(255,198,221,.18);
+}
+
+/* 은은한 후광 */
+.rg-card__halo{
+  content:""; position:absolute; inset:-20% -10% auto -10%; height:80px; pointer-events:none;
+  background:
+    radial-gradient(50% 60% at 40% 50%, rgba(233,199,123,.25), transparent 60%),
+    radial-gradient(50% 60% at 70% 60%, rgba(255,198,221,.25), transparent 70%);
+  filter: blur(18px) saturate(120%);
+}
+
+/* 헤드 */
+.rg-card__head{ display:flex; align-items:center; justify-content:space-between; }
+.rg-badge{
+  width:10px; height:10px; border-radius:999px; display:inline-block;
+  background: var(--rb-gold); box-shadow: 0 0 10px rgba(233,199,123,.9);
+}
+.rg-icon{ font-size: 26px; color: var(--rb-gold); filter: drop-shadow(0 0 10px rgba(233,199,123,.45)); }
+
+/* 본문 */
+.rg-card__title{ margin:8px 0 4px; font-weight:900; letter-spacing:.3px; }
+.rg-card__desc{ opacity:.9; font-size: 13px; }
+
+/* 화살표 */
+.rg-arrow{
+  position:absolute; right:14px; bottom:12px; font-size:12px; opacity:.95;
+  color: var(--rb-rose);
+}
